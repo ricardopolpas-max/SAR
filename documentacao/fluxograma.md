@@ -18,12 +18,13 @@
 | 7 | UX/UI — refinamento da interface | ⏳ Pendente |
 | 8 | Stress & QA — testes e simulação de falhas | ⏳ Pendente |
 | 9 | Certificação — auditoria e congelamento de versão | ⏳ Pendente |
+| — | Descontinuado — legado (29/11/2026) | ⛔ Encerrado |
 
 ---
 
-## 3. Status Atual — 2026-05-21
+## 3. Status Atual — 2026-11-29
 
-**Fase ativa:** Refinamentos pós-Motor 4 — enriquecimento incremental, robustez de IA e restauração de sessão validados
+**Fase ativa:** nenhuma — projeto descontinuado e mantido como legado. Limitações conhecidas no README.md.
 
 ### Certificado
 - [x] Estrutura de pastas do projeto e governança completa

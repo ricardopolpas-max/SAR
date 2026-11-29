@@ -2,7 +2,7 @@
 
 **Objetivo:** Plataforma inteligente para automação da jornada de recolocação profissional — captura de vagas, geração de currículo personalizado via IA e otimização para sistemas ATS de recrutamento.
 
-**Última atualização:** 2026-05-21 (refinamentos Motor 4: enriquecimento incremental pós-entrevista, fallback IA, restauração de histórico, foto do desenvolvedor)
+**Situação:** projeto descontinuado em 29/11/2026 e mantido como legado. Nenhuma fase está em andamento nem prevista; as fases marcadas como pendentes não serão implementadas. Limitações conhecidas no `README.md`.
 
 ---
 

@@ -1254,24 +1254,15 @@ def _montar_perfil_texto(id_candidato: int) -> str:
 
 
 def _obter_base_perfil(id_candidato: int) -> str:
-    """Combina perfil estruturado + currículo premium mais recente + documentos
-    complementares (histórico acadêmico, certificados, portfólio etc.) para
-    análise completa. Documento anexado e nunca mais lido é informação
-    perdida — todo conteúdo extraído precisa voltar para o contexto da IA."""
+    """Combina perfil estruturado + documentos complementares (histórico
+    acadêmico, certificados, portfólio etc.) para análise completa. Documento
+    anexado e nunca mais lido é informação perdida — todo conteúdo extraído
+    precisa voltar para o contexto da IA. Currículo premium gerado NÃO entra:
+    é produto final escrito pela própria IA, nunca evidência sobre o candidato
+    (usá-lo aqui faria a aderência se alimentar do próprio texto otimizado)."""
     partes = [_montar_perfil_texto(id_candidato)]
 
     docs = db_selecionar("documentos", condicao={"id_candidato": id_candidato}) or []
-
-    curriculos = [d for d in docs if d.get("tipo") == "curriculo_gerado" and d.get("caminho_disco")]
-    if curriculos:
-        mais_recente = curriculos[-1]
-        try:
-            with open(mais_recente["caminho_disco"], "r", encoding="utf-8") as f:
-                texto = f.read().strip()
-            if texto:
-                partes.append("\n\nCURRÍCULO PREMIUM GERADO (conteúdo completo — use como referência adicional):\n" + texto)
-        except Exception:
-            pass
 
     complementares = [d for d in docs if d.get("tipo") == "complementar" and d.get("conteudo_extraido")]
     for doc in complementares:

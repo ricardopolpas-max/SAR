@@ -2,8 +2,11 @@
 
 Plataforma web com IA generativa integrada para automatizar a jornada de recolocação profissional no mercado jurídico. Desenvolvida como projeto acadêmico da disciplina de Desenvolvimento Pessoal e Trabalhabilidade (DPT) — Área: Direito — UNINASSAU Campina Grande.
 
-**Ao vivo:** https://sar.ukiceker.com.br/login
-**Infraestrutura:** Oracle Cloud (Ubuntu) · HTTPS via Certbot/Let's Encrypt · Domínio próprio
+> **⚠️ Projeto descontinuado em 29/11/2026 — mantido apenas como legado.**
+> O SAR nasceu como projeto acadêmico e cumpriu esse papel. Seguir com qualidade exigiria autorização formal do Peixe 30 para usar a descrição completa das vagas (ver *Limitações conhecidas*). O ambiente de produção foi desligado e os dados de demonstração foram retirados do servidor.
+
+**Status:** fora do ar desde 29/11/2026.
+**Infraestrutura (enquanto esteve no ar):** Oracle Cloud (Ubuntu) · HTTPS via Certbot/Let's Encrypt · Domínio próprio
 
 ---
 
@@ -57,6 +60,16 @@ O sistema opera com quatro motores independentes:
 - **Motor de geração** — agente LLM recrutador + dosimetria de aderência + produção do currículo premium
 
 Comunicação entre frontend e backend via REST/HTTP, centralizada em `integracao/rotas/api.js` — única camada que sabe como os dados trafegam, sem dependência de bibliotecas externas de integração.
+
+---
+
+## Limitações conhecidas
+
+- **Descrição das vagas incompleta** — a API pública de busca do Peixe 30 entrega só um resumo de 150 caracteres de cada vaga. Requisitos decisivos (como idioma) podem ficar de fora, e a aderência é calculada sobre informação parcial. Não existe endpoint público de detalhe da vaga.
+- **Termos de Uso do Peixe 30 (item 9.1.1)** — proíbem extrair, por robô e sem consentimento escrito, parte substancial da plataforma para reutilização. A sincronização em lote só seria regular com autorização formal.
+- **Regras da nota de aderência** — a nota nunca diminui ao longo da entrevista e não há requisito eliminatório: faltar um requisito obrigatório não limita a nota.
+- **Chamadas de IA bloqueiam o servidor** — as rotas são assíncronas, mas executam chamadas de IA e acesso ao banco de forma bloqueante, num único processo; durante uma chamada longa, as demais requisições esperam.
+- **Pendências de segurança não corrigidas** — upload da foto do desenvolvedor sem autenticação (`POST /dev/foto`), `GET /logs` expõe registros de todos os candidatos, e trechos de texto externo são inseridos na página como HTML sem escape.
 
 ---
 

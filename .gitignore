@@ -34,6 +34,9 @@ sar.pid
 # Uploads de candidatos — dados pessoais, nunca no repositório
 apoio/uploads/
 
+# Foto pessoal do desenvolvedor — dado pessoal, nunca no repositório
+apoio/Imagens/dev_foto.*
+
 # Arquivo de data/hora gerado pelo sistema
 datetime
 

@@ -1018,4 +1018,38 @@ Garantir que o que é testado localmente (Python 3.12 + bibliotecas) seja exatam
 
 ---
 
+## 2026-11-29 — Investigação de falhas, encerramento da produção e descontinuação do projeto
+
+### Falhas investigadas
+
+- **Anexo (📎) da entrevista sem resposta (`ERR_TIMED_OUT`):** o log da VM registrou um único upload, respondido com 200 — a falha observada no navegador não chegou ao servidor. Suspeito, não provado: as rotas `async` executam chamadas de IA e banco de forma bloqueante, num único processo. Não corrigido.
+- **Aderência de 100% (90% no local) sem o inglês avançado exigido como mandatório:**
+  - o currículo premium gerado pela própria IA entrava como evidência no cálculo (`_obter_base_perfil`), contrariando a decisão de 18/05 — **corrigido** e testado em laboratório;
+  - a nota nunca cai (2fc75b2) e não há requisito eliminatório — não corrigido;
+  - **causa principal:** a API de busca do Peixe 30 entrega só 150 caracteres da vaga (todas as vagas); o requisito de inglês estava no texto completo, que a IA nunca recebeu. Não há endpoint público de detalhe.
+- **Erro recorrente no log:** `GET /perfil-candidato` consulta `vagas` por `id_candidato`, coluna inexistente. Não corrigido.
+
+### Termos de Uso do Peixe 30
+
+O item 9.1.1 proíbe extrair por robô, sem consentimento escrito, parte substancial da plataforma para reutilização — fecha o caminho de ler a página da vaga e põe em questão a sincronização em lote. O Peixe 30 pertence à Ser Educacional, mesmo grupo da UNINASSAU.
+
+### Decisão
+
+Projeto descontinuado e mantido como legado no GitHub: continuar com qualidade exigiria autorização externa e investimento que não se justificam agora.
+
+### Encerramento da produção (VM Oracle)
+
+- Banco de produção copiado fielmente para o ambiente local (6 candidatos, 8 conversas, 19 documentos, `integrity_check` ok), uploads trazidos e caminhos ajustados; o banco local anterior foi guardado à parte.
+- Serviço `sar` parado e removido; apagados `~/SAR`, banco, backups, sobras da migração para Python 3.12, cron e unidade do systemd (~600 MB de disco e ~130 MB de RAM liberados).
+- Removidos o redirecionamento 443→1024, a liberação da porta 1024 e o certificado `sar.ukiceker.com.br` com seu deploy-hook; mudanças registradas em `~/ecossistema/mudancas.log`. A porta 443 fica livre para o ecossistema. Audita Voto e Conecta intactos.
+- Pendente com o responsável: revogar as chaves de IA e remover o DNS `sar.ukiceker.com.br`.
+
+### Legado
+
+- README marcado como descontinuado, com as limitações conhecidas.
+- Varredura de segredos nos 101 commits: limpa.
+- Arquivos de apoio sem função descartados.
+
+---
+
 *Documento mantido pela equipe de desenvolvimento. Atualização obrigatória a cada turno de trabalho concluído.*
